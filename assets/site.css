@@ -329,11 +329,11 @@ h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);font-weight:400;line-heigh
 .masonry figcaption{padding:14px 16px 16px}
 .masonry figcaption b{display:block;font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.4}
 .masonry figcaption small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(6,18,32,.94);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,18,32,.97);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column}
 .lb.open{display:flex}
 .lb img{max-width:min(1100px,100%);max-height:80vh;width:auto;height:auto}
-.lb .cap{color:#fff;margin-top:16px;text-align:center;font-size:.92rem;max-width:760px}
-.lb .cap small{display:block;color:rgba(255,255,255,.6);margin-top:4px}
+.lb .lb-cap{color:#fff;margin-top:16px;text-align:center;font-size:.92rem;max-width:760px}
+.lb .lb-cap small{display:block;color:rgba(255,255,255,.6);margin-top:4px}
 .lb button{position:absolute;top:18px;right:18px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 16px;font:600 .82rem var(--sans);cursor:pointer}
 
 /* ---------- contact page ---------- */
@@ -669,3 +669,4 @@ section[id]{scroll-margin-top:84px}
 .sgrid figcaption small{display:block;font-size:.74rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1000px){.sgrid{--gap:12px}}
 @media(max-width:640px){.sgrid{--cols:2;--gap:10px;--cap:46px}.sgrid figcaption{padding-top:6px}.sgrid figcaption b{font-size:.72rem}.sgrid figcaption small{display:none}}
+.lb .lb-cap span{display:block;font-weight:600}
