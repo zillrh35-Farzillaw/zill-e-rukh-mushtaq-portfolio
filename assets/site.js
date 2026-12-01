@@ -34,7 +34,7 @@
 /* gallery lightbox */
 (function () {
   var lb = document.getElementById('lb'); if (!lb) return;
-  var img = lb.querySelector('img'), cap = lb.querySelector('.cap');
+  var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
   document.querySelectorAll('[data-full]').forEach(function (f) {
     f.addEventListener('click', function () {
       img.src = f.getAttribute('data-full'); img.alt = f.querySelector('img').alt;
