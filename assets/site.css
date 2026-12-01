@@ -670,3 +670,9 @@ section[id]{scroll-margin-top:84px}
 @media(max-width:1000px){.sgrid{--gap:12px}}
 @media(max-width:640px){.sgrid{--cols:2;--gap:10px;--cap:46px}.sgrid figcaption{padding-top:6px}.sgrid figcaption b{font-size:.72rem}.sgrid figcaption small{display:none}}
 .lb .lb-cap span{display:block;font-weight:600}
+
+/* hero: left panel takes the photo's own edge colour so the two read as one */
+.hero{--edge:#20262c;--edge-deep:#14181c;background:var(--edge-deep)}
+.hero::before{background:linear-gradient(90deg,var(--edge-deep) 0%,var(--edge) 100%)}
+.hero-photo::after{background:linear-gradient(90deg,var(--edge) 0%,rgba(32,38,44,.85) 10%,rgba(32,38,44,.45) 24%,rgba(32,38,44,0) 42%)}
+@media(max-width:900px){.hero::before{background:var(--edge)}.hero-photo::after{background:linear-gradient(0deg,var(--edge) 0%,rgba(32,38,44,.55) 16%,rgba(32,38,44,0) 38%)}}
