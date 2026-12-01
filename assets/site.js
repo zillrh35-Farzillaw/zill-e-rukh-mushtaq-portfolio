@@ -38,7 +38,7 @@
   document.querySelectorAll('[data-full]').forEach(function (f) {
     f.addEventListener('click', function () {
       img.src = f.getAttribute('data-full'); img.alt = f.querySelector('img').alt;
-      cap.innerHTML = f.querySelector('figcaption') ? f.querySelector('figcaption').innerHTML.replace('<b>', '<span>').replace('</b>', '</span>') : '';
+      if (cap) cap.innerHTML = f.querySelector('figcaption') ? f.querySelector('figcaption').innerHTML.replace('<b>', '<span>').replace('</b>', '</span>') : '';
       lb.classList.add('open'); document.body.style.overflow = 'hidden';
     });
   });
