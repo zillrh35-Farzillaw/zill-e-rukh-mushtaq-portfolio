@@ -670,3 +670,12 @@ section[id]{scroll-margin-top:84px}
 @media(max-width:1000px){.sgrid{--gap:12px}}
 @media(max-width:640px){.sgrid{--cols:2;--gap:10px;--cap:46px}.sgrid figcaption{padding-top:6px}.sgrid figcaption b{font-size:.72rem}.sgrid figcaption small{display:none}}
 .lb .lb-cap span{display:block;font-weight:600}
+
+/* fourth practice tile: FLCDR ADR Centre (links to the FARZIL LAW centre page) */
+.tiles{grid-template-columns:repeat(4,1fr)}
+.tile-flcdr{background:var(--navy-900);text-decoration:none}
+.tile.tile-flcdr::after{background-image:url(/assets/logos/logo-flcdr.png);background-size:70%;background-position:120% 115%;filter:brightness(0) invert(1);mix-blend-mode:normal;opacity:.12}
+.tile-flcdr:hover::after{opacity:.18}
+.tile-flcdr .link-arrow{color:#fff;margin-top:28px}
+@media(max-width:1180px){.tiles{grid-template-columns:1fr 1fr}.tile:nth-child(3){border-left:0}.tile:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}.tile + .tile{border-left:0;border-top:1px solid rgba(255,255,255,.16)}}
