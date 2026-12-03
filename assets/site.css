@@ -687,3 +687,78 @@ section[id]{scroll-margin-top:84px}
 .st-dots button{width:22px;height:3px;padding:0;border:0;background:rgba(255,255,255,.3);cursor:pointer;transition:background .3s,width .3s}
 .st-dots button[aria-current="true"]{background:#fff;width:34px}
 @media(prefers-reduced-motion:reduce){.st-show .prism,.st-show .face::after{transition:none}}
+
+/* ===== home motion set (Dec 2026) ===== */
+/* 1. hero: titles rotate one at a time */
+.titles.rot{display:grid;gap:0}
+.titles.rot li{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.titles.rot li.on{opacity:1;transform:none}
+.titles.rot li.out{opacity:0;transform:translateY(-14px)}
+@media(prefers-reduced-motion:reduce){.titles.rot{gap:8px}.titles.rot li{grid-area:auto;opacity:1;transform:none;transition:none}}
+
+/* 2. hero: very slow zoom on the portrait, anchored on the face */
+.hero-photo{overflow:hidden}
+.hero-photo img{transform-origin:50% 25%;animation:heroZoom 22s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
+
+/* 3. practice tiles: 3D card flip */
+.tiles .tile{padding:0;background:none;overflow:visible;perspective:1600px;min-height:0;display:block;isolation:auto;outline:0}
+.tiles .tile::before,.tiles .tile::after{content:none}
+.tile .flip{display:grid;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+.tile .side{grid-area:1/1;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;min-height:320px;padding:42px 34px 34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#fff}
+.tile .side > *{position:relative;z-index:1}
+.tile .front{background:var(--blue-700)}
+.tile:nth-child(2) .front{background:#246aa6}.tile:nth-child(3) .front{background:var(--blue)}
+.tile .front::after{content:"";position:absolute;inset:0;z-index:0;opacity:.3;background:no-repeat center/cover;mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.15);transition:opacity .4s}
+.tile:nth-child(1) .front::after{background-image:url(/assets/art/photo-scales.jpg);background-position:80% 60%}
+.tile:nth-child(2) .front::after{background-image:url(/assets/art/photo-gavel.jpg);background-position:center 55%}
+.tile:nth-child(3) .front::after{background-image:url(/assets/art/photo-books.jpg)}
+.tile .front h3{font-size:clamp(1.8rem,2.6vw,2.3rem)}
+.tile .hint{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.tile .hint svg{width:16px;height:16px;transition:transform .6s}
+.tile .back{transform:rotateY(180deg);background:var(--navy-900)}
+.tile:nth-child(2) .back{background:#123456}.tile:nth-child(3) .back{background:#163f6a}
+.tile .back::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px),radial-gradient(420px 260px at 85% 100%,rgba(255,255,255,.12),transparent 70%)}
+.tile .back h3{font-size:1.35rem;margin-top:12px}
+.tile .back p{flex:1}
+.tile.flipped .flip,.tile:focus-visible .flip,.tile:has(a:focus-visible) .flip{transform:rotateY(180deg)}
+@media(hover:hover){.tile:hover .flip{transform:rotateY(180deg)}.tile:hover .hint svg{transform:rotate(-180deg)}}
+@media(max-width:640px){.tile .side{min-height:260px;padding:34px 22px 28px}}
+@media(prefers-reduced-motion:reduce){.tile .flip{transition:none}}
+
+/* 4. engagements: 3D tilt on hover, staggered rise on scroll */
+.egrid .ecard.rv{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;will-change:transform}
+.egrid .ecard.rv.in{animation:eRise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--k,0) * .16s)}
+.egrid .ecard:nth-child(2){--k:1}.egrid .ecard:nth-child(3){--k:2}
+@keyframes eRise{from{opacity:0;transform:translateY(44px) scale(.97)}to{opacity:1;transform:none}}
+.egrid .ecard.tilting{transition:transform .12s linear,box-shadow .3s;box-shadow:0 24px 50px rgba(12,35,64,.16)}
+.egrid .ecard:hover .im img{transform:scale(1.07)}
+@media(prefers-reduced-motion:reduce){.egrid .ecard.rv.in{animation:none}}
+
+/* 5. gallery preview: flip mosaic */
+.flipmosaic img{transition:transform .38s cubic-bezier(.5,0,.75,0);backface-visibility:hidden}
+.flipmosaic figure{perspective:1000px}
+.flipmosaic img.turn{transform:rotateY(90deg)}
+.flipmosaic img.back-in{transition:transform .42s cubic-bezier(.25,1,.5,1)}
+.flipmosaic figcaption b{transition:opacity .35s}
+.flipmosaic figcaption b.fade{opacity:0}
+
+/* 6. credentials: cards land one by one, title underline draws */
+.cgrid.stagger.rv{opacity:1;transform:none;transition:none}
+.cgrid.stagger .ccard{opacity:0;transform:translateY(26px)}
+.cgrid.stagger.in .ccard{animation:cRise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--k,0) * .08s)}
+@keyframes cRise{to{opacity:1;transform:none}}
+.cgrid.stagger .ccard b{position:relative;padding-bottom:10px}
+.cgrid.stagger .ccard b::after{content:"";position:absolute;left:50%;bottom:0;width:36px;height:1px;background:var(--blue);transform:translateX(-50%) scaleX(0);transition:transform .7s ease}
+.cgrid.stagger.in .ccard b::after{transform:translateX(-50%) scaleX(1);transition-delay:calc(var(--k,0) * .08s + .45s)}
+.cgrid.stagger .ccard:nth-child(2){--k:1}.cgrid.stagger .ccard:nth-child(3){--k:2}.cgrid.stagger .ccard:nth-child(4){--k:3}.cgrid.stagger .ccard:nth-child(5){--k:4}.cgrid.stagger .ccard:nth-child(6){--k:5}.cgrid.stagger .ccard:nth-child(7){--k:6}.cgrid.stagger .ccard:nth-child(8){--k:7}.cgrid.stagger .ccard:nth-child(9){--k:8}.cgrid.stagger .ccard:nth-child(10){--k:9}
+@media(prefers-reduced-motion:reduce){.cgrid.stagger .ccard{opacity:1;transform:none;animation:none!important}.cgrid.stagger .ccard b::after{transform:translateX(-50%) scaleX(1)}}
+
+/* 7. reading progress line (all pages) */
+.readbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none;background:linear-gradient(90deg,var(--blue),#5fa0dc);transform-origin:0 50%;transform:scaleX(0)}
+.tiles{background:var(--navy-900)}
+.tiles .tile + .tile{border-color:rgba(255,255,255,.10)}
+.titles.rot li{align-self:center}
+.flipmosaic figcaption{min-height:4.4rem}
+@media(max-width:640px){.flipmosaic figcaption{min-height:3.2rem}}
