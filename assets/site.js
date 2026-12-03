@@ -70,3 +70,31 @@
     });
   });
 })();
+
+/* home: rotating triangular prism of the three shields */
+(function () {
+  var fig = document.querySelector('.st-show'); if (!fig) return;
+  var prism = fig.querySelector('.prism'), faces = fig.querySelectorAll('.face'),
+      dots = fig.querySelectorAll('.st-dots button'), cap = fig.querySelector('.st-cap');
+  var n = faces.length, step = 0, timer = null, paused = false;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s) {
+    step = s; var k = ((s % n) + n) % n;
+    prism.style.setProperty('--r', (-s * 360 / n) + 'deg');
+    for (var i = 0; i < n; i++) {
+      faces[i].classList.toggle('on', i === k);
+      if (i === k) dots[i].setAttribute('aria-current', 'true'); else dots[i].removeAttribute('aria-current');
+    }
+    if (cap) cap.innerHTML = faces[k].getAttribute('data-cap');
+  }
+  function play() { clearInterval(timer); if (!still) timer = setInterval(function () { if (!paused && !document.hidden) show(step + 1); }, 4500); }
+  for (var i = 0; i < n; i++) (function (i) {
+    dots[i].addEventListener('click', function () {
+      var k = ((step % n) + n) % n, fwd = (i - k + n) % n;   // always turn forwards
+      show(step + fwd); play();
+    });
+  })(i);
+  fig.addEventListener('mouseenter', function () { paused = true; });
+  fig.addEventListener('mouseleave', function () { paused = false; });
+  show(0); play();
+})();
