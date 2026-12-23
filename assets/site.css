@@ -307,6 +307,7 @@ h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);font-weight:400;line-heigh
 .q .d{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .q h3{font-size:1.08rem;margin:12px 0 8px;line-height:1.4}
 .q .o{font-size:.86rem;color:var(--muted)}
+@media(min-width:901px){.qlist .q:last-child:nth-child(3n+1){grid-column:2}}
 @media(max-width:900px){.qlist{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.qlist{grid-template-columns:1fr}}
 .note-line{margin-top:28px;font-size:.9rem;color:var(--muted)}
